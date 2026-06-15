@@ -52,7 +52,7 @@
 
 📧 **Email**: [待项目维护者填写 - 建议使用 GitHub Security Advisories]
 
-🔒 **GitHub Security Advisories**: https://github.com/[owner]/dabing-perspective/security/advisories/new
+🔒 **GitHub Security Advisories**: https://github.com/sysuwhp/dabing-perspective/security/advisories/new
 
 我们承诺：
 - ✅ 48 小时内回复确认

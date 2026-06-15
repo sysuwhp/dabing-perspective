@@ -20,7 +20,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/[owner]/dabing-perspective.git
+git clone https://github.com/sysuwhp/dabing-perspective.git
 
 # 复制到 skills 目录
 # Trae:
@@ -115,8 +115,8 @@ dabing-perspective/
 
 ## 🆘 遇到问题？
 
-- 🐛 [提一个 Issue](https://github.com/[owner]/dabing-perspective/issues/new)
-- 💬 [在 Discussions 提问](https://github.com/[owner]/dabing-perspective/discussions)
+- 🐛 [提一个 Issue](https://github.com/sysuwhp/dabing-perspective/issues/new)
+- 💬 [在 Discussions 提问](https://github.com/sysuwhp/dabing-perspective/discussions)
 - 🔒 [私下报告安全问题](SECURITY.md)
 - 📖 [查看常见问题](docs/FAQ.md)
 

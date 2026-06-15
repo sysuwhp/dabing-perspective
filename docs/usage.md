@@ -32,7 +32,7 @@
 
 ```bash
 # 1. 克隆仓库
-git clone https://github.com/[owner]/dabing-perspective.git
+git clone https://github.com/sysuwhp/dabing-perspective.git
 
 # 2. 复制到 skills 目录（以 Trae 为例）
 cp -r dabing-perspective/ ~/.trae-cn/skills/

@@ -11,7 +11,7 @@ license: MIT
 author:
   name: 花叔 (AlchainHust)
   url: https://x.com/AlchainHust
-repository: https://github.com/[owner]/dabing-perspective
+repository: https://github.com/sysuwhp/dabing-perspective
 tags:
   - thinking-framework
   - chinese

@@ -64,8 +64,8 @@
 
 ## 📞 联系方式
 
-- 🐛 Bug/Feature：[GitHub Issues](https://github.com/[owner]/dabing-perspective/issues)
-- 💬 讨论：[GitHub Discussions](https://github.com/[owner]/dabing-perspective/discussions)
+- 🐛 Bug/Feature：[GitHub Issues](https://github.com/sysuwhp/dabing-perspective/issues)
+- 💬 讨论：[GitHub Discussions](https://github.com/sysuwhp/dabing-perspective/discussions)
 - 📧 Email: [待项目维护者填写]
 
 ---

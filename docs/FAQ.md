@@ -144,7 +144,7 @@ head -5 ~/.trae-cn/skills/dabing-perspective/SKILL.md
 # ---
 ```
 
-如果还是不行，请 [创建 issue](https://github.com/[owner]/dabing-perspective/issues/new) 并附上：
+如果还是不行，请 [创建 issue](https://github.com/sysuwhp/dabing-perspective/issues/new) 并附上：
 - 客户端名称和版本
 - 操作系统
 - 错误日志
@@ -201,8 +201,8 @@ head -5 ~/.trae-cn/skills/dabing-perspective/SKILL.md
 
 ## 🤔 还有其他问题？
 
-- 💬 [GitHub Discussions](https://github.com/[owner]/dabing-perspective/discussions)
-- 🐛 [GitHub Issues](https://github.com/[owner]/dabing-perspective/issues)
+- 💬 [GitHub Discussions](https://github.com/sysuwhp/dabing-perspective/discussions)
+- 🐛 [GitHub Issues](https://github.com/sysuwhp/dabing-perspective/issues)
 - 📧 Email: [待项目维护者填写]
 
 ---
