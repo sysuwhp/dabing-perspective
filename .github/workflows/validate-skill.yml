@@ -1,0 +1,148 @@
+name: Validate Skill
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  validate:
+    name: Validate Skill Structure
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          echo "🔍 Checking required files..."
+          REQUIRED_FILES=(
+            "SKILL.md"
+            "README.md"
+            "LICENSE"
+            ".gitignore"
+            "CONTRIBUTING.md"
+            "CHANGELOG.md"
+          )
+          MISSING=0
+          for f in "${REQUIRED_FILES[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "❌ Missing: $f"
+              MISSING=$((MISSING + 1))
+            else
+              echo "✅ Found: $f"
+            fi
+          done
+          if [ $MISSING -gt 0 ]; then
+            echo "::error::$MISSING required file(s) missing"
+            exit 1
+          fi
+          echo "✅ All required files present"
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          echo "🔍 Validating SKILL.md frontmatter..."
+          if [ ! -f "SKILL.md" ]; then
+            echo "::error::SKILL.md not found"
+            exit 1
+          fi
+
+          # Check YAML frontmatter exists
+          if ! head -1 SKILL.md | grep -q "^---$"; then
+            echo "::error::SKILL.md must start with YAML frontmatter (---)"
+            exit 1
+          fi
+
+          # Check required frontmatter fields
+          for FIELD in "name:" "description:"; do
+            if ! grep -q "^$FIELD" SKILL.md; then
+              echo "::error::SKILL.md missing required field: $FIELD"
+              exit 1
+            fi
+          done
+
+          echo "✅ SKILL.md frontmatter valid"
+
+      - name: Check file sizes
+        run: |
+          echo "🔍 Checking file sizes..."
+
+          # SKILL.md should be substantial
+          SKILL_LINES=$(wc -l < SKILL.md)
+          if [ "$SKILL_LINES" -lt 100 ]; then
+            echo "::warning::SKILL.md has only $SKILL_LINES lines (recommend ≥300)"
+          else
+            echo "✅ SKILL.md has $SKILL_LINES lines"
+          fi
+
+      - name: Check for backup files in commit
+        run: |
+          echo "🔍 Checking for backup files..."
+          if git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E '\.(bak|backup|orig)$' || \
+             git diff --name-only --cached | grep -E '\.(bak|backup|orig)$'; then
+            echo "::warning::Backup files detected in changes"
+          else
+            echo "✅ No backup files"
+          fi
+
+      - name: Markdown lint check
+        run: |
+          echo "🔍 Basic markdown structure check..."
+
+          # Check all .md files have non-empty content
+          for f in $(find . -name "*.md" -not -path "./node_modules/*"); do
+            if [ ! -s "$f" ]; then
+              echo "::error::Empty markdown file: $f"
+              exit 1
+            fi
+            # Check for trailing whitespace patterns that suggest broken tables
+            if grep -P '\|\s*$' "$f" > /dev/null 2>&1; then
+              LINES=$(grep -cP '\|\s*$' "$f" || echo 0)
+              if [ "$LINES" -gt 5 ]; then
+                echo "::warning::$f has $LINES table rows with empty trailing pipe (cosmetic)"
+              fi
+            fi
+          done
+
+          echo "✅ Markdown structure check complete"
+
+      - name: Check for sensitive patterns
+        run: |
+          echo "🔍 Checking for potentially sensitive patterns..."
+
+          # Phone number patterns (China)
+          if grep -rE '\b1[3-9][0-9]{9}\b' --include="*.md" . 2>/dev/null; then
+            echo "::warning::Possible phone numbers found - please verify they are public/hotline numbers"
+          fi
+
+          # Email patterns
+          if grep -rE '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}' --include="*.md" . 2>/dev/null | \
+             grep -v "example.com" | grep -v "github.com" | grep -v "@TODO" | grep -v "待项目维护者填写"; then
+            echo "::warning::Possible real emails found - verify they are maintainer contacts"
+          fi
+
+          echo "✅ Sensitive pattern check complete"
+
+  test-prompts:
+    name: Run Test Prompts
+    runs-on: ubuntu-latest
+    needs: validate
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check test prompts exist
+        run: |
+          if [ -d "examples" ] && ls examples/*.md > /dev/null 2>&1; then
+            COUNT=$(ls examples/*.md | wc -l)
+            echo "✅ Found $COUNT example/test files"
+          else
+            echo "::warning::No test prompts found in examples/ - consider adding some"
+          fi

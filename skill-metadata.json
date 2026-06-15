@@ -1,0 +1,56 @@
+{
+  "name": "dabing-perspective",
+  "version": "2.0.0",
+  "description": "大冰思维框架 — 基于200+篇直播连麦文字稿提炼的 AI Agent Skill",
+  "author": {
+    "name": "花叔 (AlchainHust)",
+    "url": "https://x.com/AlchainHust"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/[owner]/dabing-perspective.git"
+  },
+  "homepage": "https://github.com/[owner]/dabing-perspective#readme",
+  "keywords": [
+    "ai",
+    "agent",
+    "skill",
+    "claude",
+    "cursor",
+    "trae",
+    "prompt-engineering",
+    "thinking-framework",
+    "dabing",
+    "大冰",
+    "中文",
+    "chinese",
+    "counseling",
+    "realism"
+  ],
+  "categories": [
+    "AI",
+    "Education",
+    "Lifestyle"
+  ],
+  "languages": [
+    "zh-CN"
+  ],
+  "engines": {
+    "skill-format": ">=1.0"
+  },
+  "metrics": {
+    "mental-models": 8,
+    "decision-heuristics": 15,
+    "antipatterns": 10,
+    "inner-tensions": 7,
+    "expression-dna": 30,
+    "source-corpus": "200+ transcripts (2024-2026)",
+    "darwin-score": 80.4
+  },
+  "security": {
+    "crisis-intervention": true,
+    "minor-protection": true,
+    "professional-referral": true
+  }
+}

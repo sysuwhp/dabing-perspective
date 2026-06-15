@@ -1,0 +1,46 @@
+name: Welcome Contributors
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greet new contributor
+        uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            👋 感谢你打开第一个 Issue！
+
+            这个项目是个研究性的二次创作 —— 基于大冰公开直播连麦内容提炼的 AI 思维框架。
+
+            几个小提示：
+            1. 📖 先读 [README.md](../blob/main/README.md) 和 [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md)
+            2. 🔍 搜索一下是否已经有类似 Issue
+            3. 📋 选择合适的 Issue 模板（Bug/Feature/Question/Security/Content）
+            4. ⏳ 维护者会在 3-7 天内回复
+
+            引用大冰的话：「**好好说话，好好提问**」—— 你问得越清晰，我答得越准确。
+          pr-message: |
+            🙏 感谢你提交第一个 PR！
+
+            我们会按以下流程 review：
+            1. ✅ 自动 CI 检查（格式/引用/安全）
+            2. 👀 维护者人工 review
+            3. 🧪 必要时跑 Darwin 9 维度评估
+
+            几个建议：
+            - 📋 PR 描述尽量完整
+            - 📚 新增心智模型请附 3+ 跨场景来源
+            - 🛡️ 涉及未成年人/危机场景请特别谨慎
+
+            引用大冰的话：「**大冰不神话贡献者**」—— 好的部分被采纳，差的部分被指出，无他。

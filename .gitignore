@@ -1,0 +1,73 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv/
+.env
+.env.local
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Backup files
+*.bak
+*.backup
+*.tmp
+*.orig
+SKILL.md.bak.*
+
+# Logs
+*.log
+logs/
+
+# Build / Distribution
+dist/
+build/
+*.zip
+*.tar.gz
+*.tgz
+
+# OS
+.Trashes
+.fseventsd
+.Spotlight-V100
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Sensitive
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local data dumps
+_data/
+scratch/
+notes-personal.md

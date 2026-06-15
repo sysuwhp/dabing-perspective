@@ -1,0 +1,161 @@
+name: Darwin Auto-Evaluation
+
+on:
+  # 手动触发
+  workflow_dispatch:
+    inputs:
+      target_file:
+        description: 'SKILL.md 相对路径'
+        required: false
+        default: 'SKILL.md'
+  # 重大修改时自动触发（如 SKILL.md 修改）
+  push:
+    paths:
+      - 'SKILL.md'
+      - '.github/workflows/darwin-auto-eval.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  evaluate:
+    name: Run Darwin Skill Evaluation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Basic structural scoring
+        run: |
+          echo "🧬 Darwin 9维度结构评分（自检版）"
+          echo "================================"
+          python -c "
+          import re
+          import os
+
+          score = 0
+          max_score = 0
+          report = []
+
+          # Dim 1: Frontmatter 质量
+          max_score += 10
+          with open('SKILL.md', 'r', encoding='utf-8') as f:
+              content = f.read()
+          fm_match = re.match(r'---\n(.*?)\n---', content, re.DOTALL)
+          if fm_match:
+              fm = fm_match.group(1)
+              dim1 = 0
+              if 'name:' in fm: dim1 += 3
+              if 'description:' in fm: dim1 += 4
+              if 'agent_created' in fm or 'author' in fm: dim1 += 2
+              if len(fm) > 200: dim1 += 1
+              score += dim1
+              report.append(f'1. Frontmatter 质量: {dim1}/10')
+          else:
+              report.append('1. Frontmatter 质量: 0/10 (no frontmatter)')
+
+          # Dim 2: 工作流清晰度
+          max_score += 10
+          dim2 = 0
+          if '## 回答工作流' in content or '## 工作流' in content: dim2 += 5
+          if 'Step' in content or '## Step' in content: dim2 += 3
+          if 'CHECKPOINT' in content: dim2 += 2
+          score += dim2
+          report.append(f'2. 工作流清晰度: {dim2}/10')
+
+          # Dim 3: 失败模式编码
+          max_score += 10
+          dim3 = 0
+          if '失败模式' in content: dim3 += 5
+          if '兜底' in content or 'fallback' in content.lower(): dim3 += 3
+          if '自杀' in content or '危机' in content: dim3 += 2
+          score += dim3
+          report.append(f'3. 失败模式编码: {dim3}/10')
+
+          # Dim 4: 检查点设计
+          max_score += 10
+          dim4 = 0
+          if 'CHECKPOINT' in content: dim4 += 5
+          if '## 🔴' in content or '## ✅' in content: dim4 += 3
+          if '条件' in content: dim4 += 2
+          score += dim4
+          report.append(f'4. 检查点设计: {dim4}/10')
+
+          # Dim 5: 可执行具体性
+          max_score += 10
+          dim5 = 0
+          if '|' in content and '---' in content: dim5 += 3
+          tables = content.count('\\n|') // 2
+          if tables >= 5: dim5 += 4
+          elif tables >= 3: dim5 += 2
+          if '例子' in content or '示例' in content or 'examples' in content.lower(): dim5 += 3
+          score += dim5
+          report.append(f'5. 可执行具体性: {dim5}/10 (tables: {tables})')
+
+          # Dim 6: 资源整合度
+          max_score += 10
+          dim6 = 0
+          refs_dir = 'references'
+          if os.path.exists(refs_dir):
+              ref_files = sum(1 for r,d,fs in os.walk(refs_dir) for f in fs if f.endswith('.md'))
+              dim6 += min(5, ref_files)
+          if 'http' in content: dim6 += 2
+          if '## 调研来源' in content or '## 来源' in content: dim6 += 3
+          score += dim6
+          report.append(f'6. 资源整合度: {dim6}/10')
+
+          # Dim 7: 整体架构
+          max_score += 10
+          dim7 = 0
+          sections = content.count('\\n## ')
+          if sections >= 8: dim7 += 5
+          elif sections >= 5: dim7 += 3
+          elif sections >= 3: dim7 += 1
+          if '## 反模式' in content: dim7 += 3
+          if '## 内在张力' in content: dim7 += 2
+          score += dim7
+          report.append(f'7. 整体架构: {dim7}/10 (sections: {sections})')
+
+          # Dim 8: 实测表现（粗略）
+          max_score += 10
+          dim8 = 0
+          if '## 示例对话' in content: dim8 += 5
+          if '## 回答结构' in content: dim8 += 3
+          if '**好不好**' in content: dim8 += 2
+          score += dim8
+          report.append(f'8. 实测表现（结构推断）: {dim8}/10')
+
+          # Dim 9: 反例与黑名单
+          max_score += 10
+          dim9 = 0
+          if '## 反模式' in content: dim9 += 5
+          antipatterns = content.count('❌')
+          if antipatterns >= 8: dim9 += 5
+          elif antipatterns >= 5: dim9 += 3
+          elif antipatterns >= 2: dim9 += 1
+          score += dim9
+          report.append(f'9. 反例与黑名单: {dim9}/10 (❌ count: {antipatterns})')
+
+          print('\\n'.join(report))
+          print(f'\\n========================')
+          print(f'Total: {score}/{max_score} ({score/max_score*100:.1f}%)')
+          "
+
+      - name: Save report
+        run: |
+          mkdir -p .darwin-reports
+          echo "Darwin auto-eval triggered at $(date)" > .darwin-reports/latest.log
+          echo "Note: Full 9-dimension evaluation requires running the darwin-skill locally." >> .darwin-reports/latest.log
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: darwin-report
+          path: .darwin-reports/
+          retention-days: 30
